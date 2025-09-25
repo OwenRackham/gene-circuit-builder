@@ -1,0 +1,21 @@
+{
+  "name": "gene-circuit-builder-server",
+  "version": "1.0.0",
+  "description": "Leaderboard API server for Gene Circuit Builder",
+  "type": "module",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "validate": "node validate-levels.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "better-sqlite3": "^9.2.2",
+    "express-rate-limit": "^7.1.5"
+  },
+  "keywords": ["api", "leaderboard", "game"],
+  "author": "",
+  "license": "MIT"
+}

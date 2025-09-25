@@ -1,0 +1,207 @@
+@import 'reactflow/dist/style.css';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom styles for the gene circuit game */
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .gene-node {
+    @apply w-16 h-16 rounded-full border-2 flex items-center justify-center text-sm font-medium transition-all duration-200;
+  }
+  
+  .gene-node.on {
+    @apply bg-green-500 border-green-600 text-white;
+  }
+  
+  .gene-node.off {
+    @apply bg-gray-300 border-gray-400 text-gray-700;
+  }
+  
+  .gene-node.unknown {
+    @apply bg-yellow-400 border-yellow-500 text-yellow-900;
+  }
+  
+  .gene-node.locked {
+    @apply ring-2 ring-blue-300;
+  }
+  
+  .gene-node.target {
+    @apply relative;
+  }
+  
+  .gene-node.target::after {
+    content: '💡';
+    @apply absolute -top-2 -right-2 text-lg;
+  }
+  
+  .gene-node.target.on::after {
+    @apply drop-shadow-lg;
+    filter: drop-shadow(0 0 8px rgba(255, 255, 0, 0.8));
+  }
+  
+  .tool-button {
+    @apply px-4 py-2 rounded-lg border-2 font-medium transition-all duration-200;
+  }
+  
+  .tool-button.active {
+    @apply bg-blue-500 border-blue-600 text-white;
+  }
+  
+  .tool-button.inactive {
+    @apply bg-white border-gray-300 text-gray-700 hover:bg-gray-50;
+  }
+  
+  .tool-button.activate {
+    @apply border-green-500 text-green-700;
+  }
+  
+  .tool-button.activate.active {
+    @apply bg-green-500 border-green-600 text-white;
+  }
+  
+  .tool-button.repress {
+    @apply border-red-500 text-red-700;
+  }
+  
+  .tool-button.repress.active {
+    @apply bg-red-500 border-red-600 text-white;
+  }
+  
+  .tool-button.erase {
+    @apply border-gray-500 text-gray-700;
+  }
+  
+  .tool-button.erase.active {
+    @apply bg-gray-500 border-gray-600 text-white;
+  }
+  
+  .hud-panel {
+    @apply bg-white rounded-lg shadow-lg border border-gray-200 p-4;
+  }
+  
+  .level-card {
+    @apply bg-white rounded-lg shadow-md border border-gray-200 p-4 hover:shadow-lg transition-shadow duration-200 cursor-pointer;
+  }
+  
+  .level-card.completed {
+    @apply border-green-300 bg-green-50;
+  }
+  
+  .level-card.current {
+    @apply border-blue-300 bg-blue-50;
+  }
+  
+  .level-card.locked {
+    @apply opacity-50 cursor-not-allowed;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .glow {
+    filter: drop-shadow(0 0 8px rgba(255, 255, 0, 0.6));
+  }
+}
+
+/* High contrast mode */
+.high-contrast .gene-node.on {
+  @apply bg-black border-white text-white;
+}
+
+.high-contrast .gene-node.off {
+  @apply bg-white border-black text-black;
+}
+
+.high-contrast .gene-node.unknown {
+  @apply bg-yellow-300 border-black text-black;
+}
+
+/* React Flow custom styles */
+.react-flow__edge.activate {
+  stroke: #10b981;
+  stroke-width: 3;
+}
+
+.react-flow__edge.repress {
+  stroke: #ef4444;
+  stroke-width: 3;
+}
+
+.react-flow__edge.fixed {
+  stroke-dasharray: 5, 5;
+}
+
+.react-flow__edge.highlighted {
+  stroke-width: 5;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.react-flow__node {
+  @apply cursor-pointer;
+}
+
+.react-flow__node.selected {
+  @apply ring-2 ring-blue-400;
+}
+
+/* Animation for simulation steps */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@keyframes liquidFlow {
+  0% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes nodeActivation {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.1);
+    filter: brightness(1.3);
+  }
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+}
+
+.liquid-flow {
+  animation: liquidFlow 1s linear infinite;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+
+.node-activating {
+  animation: nodeActivation 0.5s ease-in-out;
+}
+
+.simulating {
+  animation: pulse 0.5s ease-in-out;
+}
