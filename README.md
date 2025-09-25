@@ -2,6 +2,10 @@
 
 A purely in-browser educational game that teaches gene regulation concepts through interactive network building. Players place activatory or repressive edges in a directed graph to switch on target "lightbulb" genes.
 
+## 🚀 [Play Live Demo](https://gene-network-game-85wbqwagb-owen-rackhams-projects.vercel.app)
+
+**Try the game now!** Click the link above to play the live version in your browser.
+
 ## 🎮 Game Overview
 
 - **8 Progressive Levels**: Each level teaches different gene regulation concepts
